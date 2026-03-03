@@ -10,13 +10,12 @@ void main() {
         creditCard.pay(amountToPay);
         PaymentStrategy Momo = new MomoPayment();
         Momo.pay(amountToPay);
-        int loiLogic = 10 / 0;
-        orderList.add(new Order(3,"Thanh",10/0));
-    } catch (ArithmeticException e) {
-        System.out.println("Loi khong the chia cho 0");
-    } catch (Exception e) {
-        System.out.println("Loi he thong" + e.getMessage());
+        orderList.add(new Order(3,"Thanh",-100));
+    } catch (InvalidPriceException e){
+        System.out.println("Loi: "+e.getMessage());
+    } catch (Exception e){
+        System.out.println("Loi");
     } finally {
-        System.out.println("Ket thuc quy trinh");
+      System.out.println("Ket Thuc");
     }
 }

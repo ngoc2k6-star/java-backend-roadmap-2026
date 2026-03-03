@@ -2,7 +2,7 @@ public class Order {
         private int id;
         private  String customerName;
         private  double price;
-        Order(int id, String customerName, double price){
+        Order(int id, String customerName, double price) throws InvalidPriceException {
             this.id = id;
             this.customerName = customerName;
             setPrice(price);
@@ -22,13 +22,11 @@ public class Order {
         public double getPrice(){
             return price;
         }
-        public void setPrice(double price){
-            if (price > 0){
-                this.price = price;
-            } else {
-                System.out.println("Gia Tien Khong Hop Le!");
-                this.price = 0;
+        public void setPrice(double price) throws InvalidPriceException{
+            if(price < 0){
+                throw new InvalidPriceException("Loi Nghiep Vu: Gia tien: "+price+" Khong Hop Le");
             }
+            this.price = price;
         }
 
 }
