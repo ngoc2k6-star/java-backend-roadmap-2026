@@ -2,10 +2,12 @@ public class Order {
         private int id;
         private  String customerName;
         private  double price;
+        public static int count = 0;
         Order(int id, String customerName, double price) throws InvalidPriceException {
             this.id = id;
             this.customerName = customerName;
             setPrice(price);
+            count++;
         }
         public int getId(){
             return id;
