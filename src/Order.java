@@ -3,17 +3,12 @@ public class Order {
         private  String customerName;
         private  double price;
         public static int count = 0;
-        Order(int id, String customerName, double price) throws InvalidPriceException {
-            this.id = id;
+        public static int nextID = 0;
+        Order(String customerName, double price) throws InvalidPriceException {
             this.customerName = customerName;
             setPrice(price);
             count++;
-        }
-        public int getId(){
-            return id;
-        }
-        public void setId(int id){
-            this.id = id;
+            nextID++;
         }
         public String getCustomerName(){
             return customerName;
@@ -30,5 +25,8 @@ public class Order {
             }
             this.price = price;
         }
-
+        public double calculateTotal(){
+            double totalPrice = price + (price*AppConfig.TAX_RATE) + AppConfig.SHIPPING_FEE;
+            return totalPrice;
+        }
 }
